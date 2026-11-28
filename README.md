@@ -31,3 +31,34 @@ n'est attribuee aux contenus tiers par ce depot.
 Les etapes historiques sont reprises par des commits crees a la date de leur import,
 sans antidater l'historique. Chaque nouvelle version doit etre verifiee puis committee
 et poussee sur GitHub. Les videos, modeles et donnees ne sont pas inclus dans Git.
+
+## Suivi SORT maison
+
+```powershell
+.\.venv312\Scripts\python.exe track_video.py data\08fd33_0.mp4 --detections outputs\detection.csv --seconds 5
+.\.venv312\Scripts\python.exe -m unittest discover -s . -p test_sort_maison.py
+```
+
+Implementation independante de type SORT : etat a 7 composantes, Kalman,
+IoU, affectation lineaire et cycle de pistes. Les IDs ne sont pas les noms des joueurs.
+Documentation mathematique dans `docs/MATHEMATIQUES.txt`.
+Reference : Bewley et al., [SORT](https://arxiv.org/abs/1602.00763), ICIP 2016.
+
+## Etape en cours : comparaison a ByteTrack
+
+L'utilisateur a genere sur son PC un nouveau CSV avec `--conf 0.1` :
+
+```powershell
+.\.venv312\Scripts\python.exe detect.py data\08fd33_0.mp4 --seconds 5 --conf 0.1 --output outputs\detection_conf01.mp4
+```
+
+Ce CSV local n'a pas ete recu ici. Le comparateur ByteTrack reste a implementer.
+SORT fonctionne mais des pistes se fragmentent, surtout pour les joueurs eloignes.
+HOTA/IDF1 non encore mesures : des annotations de reference sont necessaires.
+
+## Suite du travail
+
+1. Comparateur SORT/ByteTrack avec entrees et parametres documentes.
+2. Evaluation annotee, etude des seuils et occultations.
+3. Rapport et presentation avec mathematiques.
+4. Si le temps le permet : couleurs des equipes, ballon, identites/actions.

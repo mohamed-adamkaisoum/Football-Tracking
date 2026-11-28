@@ -1,0 +1,8 @@
+5 tests unitaires passes. Test video synthetique : identifiant conserve apres une detection manquante.
+Test sur extrait reel : 125 images, 5 s, 1920x1080, 25 FPS.
+54 pistes creees dont 41 identifiants confirmes observes, personnel de touche inclus.
+Cela montre une fragmentation/surproduction de pistes a analyser ; ce ne sont pas 41 joueurs
+et ces compteurs ne permettent pas de calculer le nombre de changements identite.
+Detection regeneree ici sur la source originale avec YOLOv8s/1280/conf .25.
+Le CSV fourni par votre propre installation peut donner des resultats differents.
+Inspection visuelle realisee sur une image de sortie. HOTA/IDF1 non encore mesures.

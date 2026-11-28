@@ -1,0 +1,43 @@
+MODELE MATHEMATIQUE IMPLEMENTE
+
+1. Mesure z = [cx, cy, s, r]^T
+cx=(x1+x2)/2 ; cy=(y1+y2)/2 ; s=(x2-x1)*(y2-y1) ; r=(x2-x1)/(y2-y1).
+Etat x=[cx,cy,s,r,vx,vy,vs]^T.
+Une etape = une image, dt=1. Le ratio est suppose constant entre deux mesures.
+F est l'identite avec F[0,4]=F[1,5]=F[2,6]=1 (indices Python).
+H selectionne les 4 premieres composantes de x.
+
+2. Prediction
+x_pred = F*x
+P_pred = F*P*F^T + Q
+P : incertitude de l'etat ; Q : bruit du modele de mouvement.
+
+3. Correction avec une detection associee
+innovation y = z-H*x_pred
+S = H*P_pred*H^T+R
+K = P_pred*H^T*S^(-1)
+x = x_pred + K*y
+P = (I-KH)*P_pred*(I-KH)^T + K*R*K^T (forme de Joseph).
+R : bruit de mesure. Les valeurs Q/R/P sont des reglages initiaux heuristiques,
+non appris et non optimises. Les unites de l'aire different de celles des centres.
+
+4. Association
+IoU(A,B)=aire(intersection)/aire(union).
+C_ij=1-IoU(prediction_i,detection_j).
+Les paires sous le seuil IoU recoivent un cout prohibitif avant l'affectation.
+linear_sum_assignment resout l'affectation lineaire (famille des methodes
+hongroises ; l'implementation SciPy peut utiliser une autre variante exacte).
+Les paires non valides sont rejetees apres affectation.
+
+5. Cycle des pistes
+Prediction de chaque piste, association globale, correction des pistes appariees,
+creation pour les detections restantes et suppression au-dela de max_age.
+Une piste devient confirmee apres min_hits detections consecutives.
+Une piste confirmee conserve ce statut tant qu'elle n'expire pas.
+Les IDs sont des hypotheses d'association, pas une preuve d'identite physique.
+
+EXEMPLE ORAL : une personne avance de 2 pixels par image. Kalman apprend sa
+vitesse, predit sa prochaine position puis corrige cette prediction quand une
+nouvelle boite arrive. Une incertitude elevee de mesure reduit son influence.
+L'IoU compare les boites ; l'affectation empeche de donner deux detections a
+la meme piste. En cas de croisement, la seule geometrie peut devenir ambigue.
