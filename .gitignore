@@ -1,8 +1,10 @@
+# Environnements et caches
 .venv*/
 venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+# Donnees, poids et sorties lourdes
 data/*
 !data/.gitkeep
 outputs/*
@@ -14,5 +16,6 @@ models/*
 *.mp4
 *.avi
 *.zip
+# Secrets
 .env
 .env.*

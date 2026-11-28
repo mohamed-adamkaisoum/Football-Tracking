@@ -1,0 +1,9 @@
+ultralytics
+numpy
+scipy
+opencv-python
+matplotlib
+pandas
+gdown
+filterpy
+lap
