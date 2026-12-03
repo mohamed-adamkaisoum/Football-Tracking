@@ -37,6 +37,39 @@ Le Kalman est implemente avec NumPy ; les outils supplementaires seront ajoutes
 au moment ou ils servent. Le fichier requirements-base.txt fixe des plages de
 compatibilite, pas un environnement entierement verrouille.
 
+## Aperçu YOLO sur une image MOT17
+
+Depuis le dossier `projet_mot` du dépôt, utilisez le Python de votre
+environnement virtuel. Exemple avec `.venv312` dans ce même dossier :
+
+```powershell
+.\.venv312\Scripts\python.exe -m pip install -r requirements-yolo.txt
+.\.venv312\Scripts\python.exe comparer_yolo_mot17.py --sequence "C:\chemin\vers\MOT17-09-FRCNN" --image 1
+```
+
+Au premier lancement, Ultralytics télécharge les poids préentraînés
+`yolo11n.pt`. Le script utilise le CPU par défaut. Les options `--modele`,
+`--confiance`, `--taille` et `--appareil` permettent d'adapter l'inférence.
+L'option `--sans-affichage` conserve la sauvegarde sans ouvrir de fenêtre.
+
+Le PNG dans `outputs/` affiche à gauche les piétons actifs de référence
+(`GT ID` correspond à la deuxième colonne du fichier GT) et à droite les
+détections de personnes avec leur confiance YOLO. Le détecteur reçoit
+uniquement l'image originale. Le CSV contient une ligne par prédiction,
+avec sa classe, son score et ses coins `x1,y1,x2,y2` en pixels de l'image
+originale, d'origine zéro. Le numéro d'image suit la numérotation MOT17.
+
+MOT17 donne le coin supérieur gauche en base 1 et les dimensions en pixels.
+Le script retire 1 à gauche et en haut, puis ajoute la largeur et la hauteur
+pour obtenir les bornes de droite et du bas. Pour le dessin, Pillow demande
+des pixels de fin inclusifs. Le rendu arrondit la borne de fin vers le haut
+puis retire 1. Le CSV conserve les coordonnées flottantes fournies par YOLO.
+Voir la [description du format MOTChallenge](https://link.springer.com/article/10.1007/s11263-020-01393-0).
+
+Cet aperçu visuel se limite à une image. Les classes et régions ignorées de
+MOT17 nécessitent le protocole officiel avant de calculer des faux positifs
+ou des métriques.
+
 ## Dossiers
 
 | Element | Role |
