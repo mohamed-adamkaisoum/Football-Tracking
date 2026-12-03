@@ -13,3 +13,9 @@
 - Cinq tests de comportement et notes mathematiques.
 - Essai anterieur sur 125 images ; fragmentation encore presente.
 - Comparaison ByteTrack et evaluation annotee encore a realiser.
+
+## v0.3.0 — nouveau parcours universitaire individuel
+- Dossier projet_mot autonome pour commencer progressivement.
+- Reutilisation de SORT et des cinq tests existants.
+- Demonstration synthetique, guides et protocole MOT17.
+- Football reporte ; ByteTrack et evaluation encore a implementer.

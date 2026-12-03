@@ -1,3 +1,13 @@
+# Projet universitaire : suivi multi-objets
+
+**Nouveau point de depart : [projet_mot](projet_mot/README.md).**
+
+Le travail se fait maintenant individuellement, avec priorite a MOT17, SORT maison,
+ByteTrack, TrackEval et aux mathematiques. Le prototype football ci-dessous est
+conserve pour la tracabilite et les extensions futures.
+
+---
+
 # Football Tracking — projet Computer Vision
 
 Sujet 26 : suivi multi-objets, detection, filtre de Kalman et association.
