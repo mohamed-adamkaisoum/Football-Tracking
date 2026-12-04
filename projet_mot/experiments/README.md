@@ -29,3 +29,31 @@ Avec MOTA = 1 − (FN + FP + IDSW) / GT et 31 420 observations de référence,
 cela explique la baisse de 0,40 point pour ByteTrack. Les deux configurations
 diffèrent aussi par les règles d’association et la durée de conservation des
 pistes. Ces résultats décrivent les deux scènes retenues dans le jeu train.
+
+
+## Sensibilité de SORT sur MOT17-09-FRCNN
+
+Les cinq essais utilisent les 525 images et les mêmes détections YOLO.
+Le [protocole](../docs/03_PROTOCOLE_MOT17.md) décrit la reproduction.
+Le réglage (0,20 et 10) reproduit les 414 observations du premier extrait.
+
+| Seuil IoU | max_age (images) | HOTA (%) | IDF1 (%) | MOTA (%) | IDSW |
+|---|---:|---:|---:|---:|---:|
+| 0,10 | 10 | 42,12 | 49,86 | 61,13 | 65 |
+| 0,20 | 10 | 43,76 | 53,15 | 61,43 | 61 |
+| 0,30 | 10 | 45,36 | 55,54 | 61,75 | 60 |
+| 0,20 | 5 | 43,48 | 52,69 | 61,62 | 59 |
+| 0,20 | 20 | 42,67 | 52,50 | 61,07 | 75 |
+
+Avec un seuil d’IoU de 0,30, le score d’association AssA passe de 36,12
+à 38,79 et le score de détection DetA reste proche (53,31 à 53,36).
+Le gain de HOTA s’accompagne de 22 faux positifs en moins et de 6
+omissions en plus. Ce réglage est le candidat à vérifier sur les
+scènes 02 et 10, car il obtient le meilleur HOTA de la grille.
+
+À IoU 0,20, passer de 10 à 20 images de mémoire réduit les omissions
+de 13, mais ajoute 18 faux positifs et 14 changements d’identité.
+Avec 5 images, SORT obtient le plus petit nombre de changements
+d’identité de la grille et un HOTA légèrement inférieur à la référence.
+Ces observations sont propres à la scène de réglage et les deux
+paramètres ont été étudiés séparément.

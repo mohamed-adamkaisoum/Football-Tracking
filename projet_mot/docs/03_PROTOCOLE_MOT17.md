@@ -71,3 +71,27 @@ Pour recalculer les scores à partir d’exports complets déjà présents, ajou
 `np.int` disponibles pendant l’appel à cette version de TrackEval pour la
 compatibilité avec NumPy récent. Le clone de TrackEval conserve son code
 d’origine.
+
+
+## Sensibilité des paramètres SORT
+
+MOT17-09-FRCNN sert au réglage. Les scènes 02 et 10 restent réservées
+à la vérification du réglage retenu. On garde `min_hits=3`, les mêmes
+poids YOLO et le seuil de confiance SORT à 0,25. Chaque image passe une
+seule fois dans YOLO et les cinq suiveurs reçoivent les mêmes boîtes.
+
+L’IoU est l’aire de l’intersection divisée par l’aire de l’union des
+deux boîtes. SORT écarte les paires sous le seuil avant l’association.
+On teste 0,10, 0,20 et 0,30 avec `max_age=10`, puis on teste 5 et
+20 images avec le seuil à 0,20. Le réglage de référence (0,20 et 10)
+est partagé entre les deux comparaisons. Comparer d’abord le HOTA,
+puis lire IDF1, MOTA et IDSW pour décrire le compromis.
+
+```powershell
+.\.venv312\Scripts\python.exe mesurer_sensibilite_sort.py --train "C:\chemin\vers\MOT17\train" --trackeval outputs/TrackEval
+```
+
+TrackEval applique le même prétraitement MOT17 que dans la comparaison
+avec ByteTrack. Le tableau se trouve dans
+`outputs/sensibilite_sort/comparatif.csv`, avec les exports MOT et
+les résultats détaillés dans des sous-dossiers.

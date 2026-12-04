@@ -55,7 +55,7 @@ def exporter_sequence(dossier, sorties, detecteur, personnes, appareil, configur
                 print(f"{dossier.name} — {numero}/{nombre}", flush=True)
 
 
-def calculer_scores(clone, train, sequences, sorties, resultats):
+def calculer_scores(clone, train, sequences, sorties, resultats, trackers=("SORT", "ByteTrack")):
     import numpy as np
 
     sys.path.insert(0, str(clone.resolve()))
@@ -69,7 +69,7 @@ def calculer_scores(clone, train, sequences, sorties, resultats):
         "BENCHMARK": "MOT17",
         "SPLIT_TO_EVAL": "train",
         "SEQ_INFO": dict.fromkeys(sequences),
-        "TRACKERS_TO_EVAL": ["SORT", "ByteTrack"],
+        "TRACKERS_TO_EVAL": list(trackers),
         "DO_PREPROC": True,
     }
     # Le commit TrackEval utilise encore les anciens alias NumPy des types Python.
