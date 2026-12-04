@@ -29,3 +29,45 @@ Ne pas filtrer manuellement gt.txt sans protocole valide.
 
 Les variations d'IDs, fausses detections et personnes entrant/sortant empechent
 d'utiliser le simple nombre d'IDs comme mesure de changements d'identite.
+
+
+## Première évaluation sur scènes complètes
+
+L'extrait de MOT17-09 sert au diagnostic visuel. Les scènes 02 et 10,
+choisies avant le calcul pour leur durée parmi les scènes encore inutilisées,
+servent à cette comparaison (600 et 654 images). Chaque scène apparaît une
+seule fois, sous le suffixe FRCNN du dossier. Les détections proviennent
+de YOLO11n, taille 1280, classe personne. Le fichier public `det/det.txt`
+ne participe pas à cette expérience.
+
+- SORT maison utilise les détections de confiance supérieure à 0,25.
+  Son seuil d'IoU vaut 0,20, avec `max_age=10` et `min_hits=3`.
+- ByteTrack utilise la configuration Ultralytics épinglée par
+  `requirements-yolo.txt`, avec un seuil fort de 0,25, un seuil faible
+  de 0,10 et un tampon de 30 images.
+- TrackEval lit les annotations après l'export, avec le prétraitement MOT17
+  activé. Les exports contiennent les coins supérieurs gauches en base 1 et
+  les largeurs et hauteurs en pixels. Les IDs redémarrent par scène.
+
+Depuis `projet_mot`, avec l'environnement du projet (adapter le chemin du
+Python si cet environnement est ailleurs) :
+
+```powershell
+.\.venv312\Scripts\python.exe -m pip install -r requirements-base.txt -r requirements-yolo.txt
+git clone https://github.com/JonathonLuiten/TrackEval.git outputs/TrackEval
+git -C outputs/TrackEval checkout 12c8791b303e0a0b50f753af204249e622d0281a
+.\.venv312\Scripts\python.exe evaluer_mot17.py --train "C:\chemin\vers\MOT17\train" --trackeval outputs/TrackEval
+```
+
+Les exports et les résultats TrackEval se trouvent dans
+`outputs/evaluation_mot17/`. Dans chaque dossier de résultats,
+`pedestrian_detailed.csv` donne les valeurs par scène et la ligne combinée.
+HOTA, IDF1 et MOTA sont présentés en pourcentage dans le résumé TrackEval.
+IDSW est un nombre de changements d'identité au sens de la métrique CLEAR.
+Le résultat combiné décrit uniquement les deux scènes de train retenues.
+
+Pour recalculer les scores à partir d’exports complets déjà présents, ajoutez
+`--reutiliser-exports`. Le script rend les anciens alias `np.float` et
+`np.int` disponibles pendant l’appel à cette version de TrackEval pour la
+compatibilité avec NumPy récent. Le clone de TrackEval conserve son code
+d’origine.

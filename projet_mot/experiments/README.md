@@ -1,5 +1,31 @@
-# Journal d'experiences
+# Journal d’expériences
 
-Chaque future experience indiquera : version du code, sequence et partition,
-detecteur/poids, seuils, FPS, parametres du suiveur, versions des dependances,
-commande, metriques et limites. Aucune experience MOT17 n'est encore effectuee.
+## SORT et ByteTrack sur deux scènes de train MOT17
+
+Le protocole et la commande de reproduction figurent dans le
+[guide MOT17](../docs/03_PROTOCOLE_MOT17.md). L’expérience couvre les
+1 254 images des scènes 02 et 10. Elle utilise YOLO11n sur CPU, avec
+Ultralytics 8.4.226, Python 3.12.10, PyTorch 2.15.0+cpu, NumPy 2.5.5,
+SciPy 1.18.1 et LAP 0.5.14. SHA-256 des poids utilisés :
+
+```text
+0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1
+```
+
+| Scène | Suiveur | HOTA (%) | IDF1 (%) | MOTA (%) | IDSW |
+|---|---|---:|---:|---:|---:|
+| 02 | SORT | 30,55 | 37,90 | 30,00 | 127 |
+| 02 | ByteTrack | 32,35 | 38,86 | 29,76 | 112 |
+| 10 | SORT | 34,32 | 42,73 | 49,23 | 154 |
+| 10 | ByteTrack | 35,84 | 44,26 | 48,59 | 203 |
+| Combiné TrackEval | SORT | 32,22 | 40,04 | 37,86 | 281 |
+| Combiné TrackEval | ByteTrack | 33,89 | 41,20 | 37,45 | 315 |
+
+ByteTrack obtient un HOTA et un IDF1 plus élevés sur les deux scènes.
+L’effet sur les changements d’identité dépend de la scène : 15 de moins
+sur la 02, 49 de plus sur la 10. Le résultat combiné a 250 omissions
+en moins, 343 faux positifs en plus et 34 changements d’identité en plus.
+Avec MOTA = 1 − (FN + FP + IDSW) / GT et 31 420 observations de référence,
+cela explique la baisse de 0,40 point pour ByteTrack. Les deux configurations
+diffèrent aussi par les règles d’association et la durée de conservation des
+pistes. Ces résultats décrivent les deux scènes retenues dans le jeu train.
