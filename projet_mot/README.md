@@ -70,6 +70,29 @@ Cet aperçu visuel se limite à une image. Les classes et régions ignorées de
 MOT17 nécessitent le protocole officiel avant de calculer des faux positifs
 ou des métriques.
 
+## Suivi YOLO → SORT sur un extrait MOT17
+
+Depuis le même dossier et avec le même environnement que pour l’aperçu :
+
+```powershell
+.\.venv312\Scripts\python.exe suivre_sort_mot17.py --sequence "C:\chemin\vers\MOT17-09-FRCNN" --debut 1 --nombre 60
+```
+
+Le script lit les images consécutives et la cadence de `seqinfo.ini`. Pour
+chaque image, YOLO détecte les personnes, puis SORT reçoit leurs boîtes
+`xyxy` en pixels d’origine zéro. Les seules entrées sont les images et les
+métadonnées. Le seuil YOLO se règle avec `--confiance`. SORT prédit les boîtes
+avec le filtre de Kalman et associe les détections via l’IoU et l’algorithme
+hongrois. `--iou` règle le seuil d’association, `--max-age` le nombre
+d’images manquées tolérées et `--min-hits` les détections consécutives
+nécessaires pour confirmer une piste.
+
+Dans `outputs/`, la vidéo affiche les ID SORT et le CSV donne une ligne par
+piste confirmée et observée, avec sa boîte estimée par SORT. Les identifiants
+sont propres à cette exécution. Un trou dans le CSV peut correspondre à une
+piste encore en mémoire. L’extrait sert à examiner visuellement le suivi
+avant l’évaluation officielle.
+
 ## Dossiers
 
 | Element | Role |
