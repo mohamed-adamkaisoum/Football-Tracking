@@ -57,3 +57,33 @@ Avec 5 images, SORT obtient le plus petit nombre de changements
 d’identité de la grille et un HOTA légèrement inférieur à la référence.
 Ces observations sont propres à la scène de réglage et les deux
 paramètres ont été étudiés séparément.
+
+
+## Vérification de l’IoU à 0,30 sur MOT17-02 et MOT17-10
+
+Le candidat retenu sur la scène 09 a été comparé à l’IoU 0,20
+sur 1 254 images avec `max_age=10` et `min_hits=3`. Les deux
+configurations partagent les détections YOLO et le prétraitement TrackEval.
+Les deux exports du réglage initial sont identiques aux exports précédents.
+
+| Scène | Seuil IoU | HOTA (%) | IDF1 (%) | MOTA (%) | IDSW |
+|---|---:|---:|---:|---:|---:|
+| 02 | 0,20 | 30,55 | 37,90 | 30,00 | 127 |
+| 02 | 0,30 | 31,12 | 38,51 | 30,12 | 125 |
+| 10 | 0,20 | 34,32 | 42,73 | 49,23 | 154 |
+| 10 | 0,30 | 34,86 | 43,38 | 48,56 | 178 |
+| Combiné TrackEval | 0,20 | 32,22 | 40,04 | 37,86 | 281 |
+| Combiné TrackEval | 0,30 | 32,77 | 40,66 | 37,65 | 303 |
+
+À 0,30, le HOTA progresse sur les deux scènes et le score combiné
+gagne 0,55 point. L’AssA combiné gagne 1,22 point, avec un DetA en
+baisse de 0,21 point. Le filtre d’association plus strict réduit les
+faux positifs de 61, mais ajoute 103 omissions et 22 changements
+d’identité, ce qui explique la baisse du MOTA. La scène 10 concentre
+la hausse des changements d’identité, avec 24 de plus contre 2 de
+moins sur la scène 02.
+
+Le seuil 0,30 a donc un intérêt si le HOTA est le critère prioritaire.
+Sur ces scènes, le seuil 0,20 donne un meilleur MOTA combiné et moins
+de changements d’identité. La taille de ce sous-ensemble limite la
+portée de la conclusion.

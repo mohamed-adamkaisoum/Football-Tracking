@@ -95,3 +95,20 @@ TrackEval applique le même prétraitement MOT17 que dans la comparaison
 avec ByteTrack. Le tableau se trouve dans
 `outputs/sensibilite_sort/comparatif.csv`, avec les exports MOT et
 les résultats détaillés dans des sous-dossiers.
+
+
+## Vérification du seuil IoU sur les scènes 02 et 10
+
+Le seuil de 0,30 a été retenu sur MOT17-09 selon le HOTA. L’option
+`--verification` compare ce seuil à la référence de 0,20 avec
+`max_age=10` et `min_hits=3`. Les identifiants redémarrent à chaque
+scène, et une seule inférence YOLO par image fournit les détections
+aux deux configurations.
+
+```powershell
+.\.venv312\Scripts\python.exe mesurer_sensibilite_sort.py --train "C:\chemin\vers\MOT17\train" --trackeval outputs/TrackEval --verification
+```
+
+Le tableau `outputs/verification_sort/comparatif.csv` contient les
+scores par scène et le résultat combiné TrackEval. Le résultat combiné
+utilise les associations et compteurs agrégés par TrackEval.
