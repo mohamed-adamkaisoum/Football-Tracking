@@ -1,3 +1,4 @@
 ultralytics==8.4.226
 pillow>=10.1
 opencv-python>=4.7
+lap>=0.5.12,<1

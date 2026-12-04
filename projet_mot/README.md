@@ -93,6 +93,21 @@ sont propres à cette exécution. Un trou dans le CSV peut correspondre à une
 piste encore en mémoire. L’extrait sert à examiner visuellement le suivi
 avant l’évaluation officielle.
 
+## Comparaison visuelle avec ByteTrack
+
+Ajoutez `--bytetrack` à la commande précédente. Un seul appel YOLO par
+image fournit les boîtes aux deux trackers. SORT garde son seuil de 0,25
+par défaut. ByteTrack utilise les seuils du fichier `bytetrack.yaml`
+d’Ultralytics : détections fortes à partir de 0,25 et détections faibles
+au-dessus de 0,10 et sous 0,25. Le CSV inclut aussi un passage témoin
+`ByteTrack_sans_faibles`, avec les mêmes réglages de suivi et uniquement
+les détections fortes. Cela permet d’isoler l’effet des boîtes faibles.
+
+La vidéo met SORT à gauche et ByteTrack à droite. Le score à côté d’un
+ID ByteTrack est la confiance YOLO de la détection associée. Les ID
+appartiennent à chaque tracker. La vidéo et le CSV de la comparaison
+ont leur propre nom dans `outputs/`.
+
 ## Dossiers
 
 | Element | Role |
